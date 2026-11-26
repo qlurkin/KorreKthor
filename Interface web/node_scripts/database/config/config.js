@@ -1,4 +1,4 @@
-import pg from "pg";
+require("pg");
 require("dotenv").config();
 
 module.exports = {
