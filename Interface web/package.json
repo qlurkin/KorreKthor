@@ -2,21 +2,22 @@
   "name": "korrekthor",
   "version": "1.0.0",
   "description": "Robotic project",
+  "homepage": "https://github.com/ThomasVandermeersch/KorreKthor#readme",
+  "bugs": {
+    "url": "https://github.com/ThomasVandermeersch/KorreKthor/issues"
+  },
+  "license": "MIT",
+  "author": "Guillaume C. Guillaume B. Landry T. Martin S. Thomas V.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ThomasVandermeersch/KorreKthor.git"
+  },
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "nodemon app.js",
     "prod": "sequelize db:migrate && pm2-runtime start app.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ThomasVandermeersch/KorreKthor.git"
-  },
-  "author": "Guillaume C. Guillaume B. Landry T. Martin S. Thomas V.",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/ThomasVandermeersch/KorreKthor/issues"
-  },
-  "homepage": "https://github.com/ThomasVandermeersch/KorreKthor#readme",
   "dependencies": {
     "@azure/msal-node": "^1.0.0",
     "@microsoft/microsoft-graph-client": "^2.2.1",
