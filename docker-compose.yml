@@ -1,9 +1,9 @@
-# Run : docker-compose --env-file ./Interface\ web/.env -f docker-compose.yml up
+# Run : sudo docker compose --env-file ./Interface\ web/.env -f docker-compose.yml up -d
 # The restart: always will start the container from boot !
-version: '3.1'
+version: "3.1"
 services:
   db:
-    image: postgres
+    image: postgres:18.7
     restart: always
     ports:
       - 5433:5432 # External access to db on 5433, local access on 5432
@@ -11,7 +11,7 @@ services:
       - POSTGRES_USER
       - POSTGRES_PASSWORD
     volumes:
-      - ./data/db/data:/var/lib/postgresql/data
+      - ./data/db:/var/lib/postgresql
 
   adminer:
     image: adminer
@@ -22,7 +22,7 @@ services:
   backend:
     build: ./Interface web/
     restart: always
-    ports: 
+    ports:
       - 9898:9898
     depends_on:
       - db
@@ -33,13 +33,10 @@ services:
       - ./data/files/copies:/usr/src/korrekthor_backend/copies
 
   processing:
-    build: 
+    build:
       context: ./Traitment_images/
-      args: 
+      args:
         - PYTHON_SERVER_PORT
     restart: always
-    ports: 
+    ports:
       - ${PYTHON_SERVER_PORT}:${PYTHON_SERVER_PORT}
-
-
-      
